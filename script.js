@@ -219,6 +219,9 @@ function normalizeCompare(user, correct) {
     if (c === "нековалентные взаимодействия" && (u.includes("нековалент") || u === "нековалентные связи")) return true;
     if (c === "альфа-спираль" && (u === "альфа спираль" || u === "альфаспираль")) return true;
     if (c === "иммуноглобулины" && (u === "антитела" || u === "иммуноглобулины")) return true;
+    if (c === "коллаген" && u === "коллаген") return true;
+    if (c === "миозин" && u === "миозин") return true;
+    if (c === "эластин" && u === "эластин") return true;
     return u === c;
 }
 
@@ -226,11 +229,13 @@ function checkAnswer() {
     if (!currentQuestionObj) return;
     const userAnswer = answerInput.value;
     const isCorrect = normalizeCompare(userAnswer, currentQuestionObj.answer);
+    
     if (isCorrect) {
         const points = currentQuestionObj.value;
         totalScore += points;
         scoreSpan.textContent = totalScore;
         modalFeedback.innerHTML = `<span class="win-message">Верно! +${points} очков</span>`;
+        
         if (currentQuestionObj.isHard) {
             hardQuestionsUsed[currentQuestionObj.hardIdx] = true;
             if (currentCardElem) currentCardElem.classList.add("used");
@@ -238,13 +243,17 @@ function checkAnswer() {
             usedQuestions[currentIndex] = true;
             if (currentCardElem) currentCardElem.classList.add("used");
         }
+        
         setTimeout(() => { 
             modal.classList.remove("active"); 
             currentQuestionObj = null;
-            if (!currentQuestionObj?.isHard) checkAndShowHardMode();
+            if (!currentQuestionObj?.isHard) {
+                checkAndShowHardMode();
+            }
         }, 900);
     } else {
         modalFeedback.innerHTML = `<span class="lose-message">Неверно. Правильный ответ: ${currentQuestionObj.answer}</span>`;
+        
         if (currentQuestionObj.isHard) {
             hardQuestionsUsed[currentQuestionObj.hardIdx] = true;
             if (currentCardElem) currentCardElem.classList.add("used");
@@ -252,10 +261,13 @@ function checkAnswer() {
             usedQuestions[currentIndex] = true;
             if (currentCardElem) currentCardElem.classList.add("used");
         }
+        
         setTimeout(() => { 
             modal.classList.remove("active"); 
             currentQuestionObj = null;
-            if (!currentQuestionObj?.isHard) checkAndShowHardMode();
+            if (!currentQuestionObj?.isHard) {
+                checkAndShowHardMode();
+            }
         }, 1400);
     }
 }
@@ -274,6 +286,7 @@ function activateHardMode() {
     hardModeActive = true;
     hardModeModal.classList.remove("active");
     questionsGrid.innerHTML = "";
+    
     const hardDiv = document.createElement("div");
     hardDiv.className = "category";
     hardDiv.style.width = "100%";
@@ -281,6 +294,7 @@ function activateHardMode() {
     hardDiv.style.margin = "auto";
     hardDiv.innerHTML = `<div class="category-title">БОНУСНЫЙ РАУНД - 1000 ОЧКОВ</div><div class="questions" id="hardCat"></div>`;
     questionsGrid.appendChild(hardDiv);
+    
     const container = hardDiv.querySelector(".questions");
     hardQuestions.forEach((q, idx) => {
         const card = document.createElement("div");
@@ -318,14 +332,26 @@ function resetGame() {
     modalFeedback.innerHTML = "";
 }
 
+// Добавляем кнопку "Начать" в модальное окно бонусного раунда
+function setupHardModeModal() {
+    const modalContent = document.querySelector("#hardModeModal .modal-content");
+    const buttonsDiv = modalContent.querySelector(".modal-buttons");
+    
+    const startButton = document.createElement("button");
+    startButton.className = "modal-btn check";
+    startButton.textContent = "Начать супер-раунд!";
+    startButton.style.marginRight = "10px";
+    startButton.addEventListener("click", () => {
+        activateHardMode();
+    });
+    
+    buttonsDiv.insertBefore(startButton, closeHardModalBtn);
+}
+
 checkBtn.addEventListener("click", checkAnswer);
 closeModalBtn.addEventListener("click", () => modal.classList.remove("active"));
 closeHardModalBtn.addEventListener("click", () => {
-    if (!hardModeActive && !hardQuestionsUsed.some(v => v === true)) {
-        hardModeModal.classList.remove("active");
-    } else {
-        hardModeModal.classList.remove("active");
-    }
+    hardModeModal.classList.remove("active");
 });
 resetBtn.addEventListener("click", resetGame);
 answerInput.addEventListener("keypress", (e) => { if(e.key === "Enter") checkAnswer(); });
@@ -344,4 +370,5 @@ document.getElementById("eulaLink")?.addEventListener("click", (e) => {
     alert("ЛИЦЕНЗИОННОЕ СОГЛАШЕНИЕ (EULA)\n\nДанная игра является интеллектуальной собственностью. Все права защищены. Любое копирование, распространение или коммерческое использование без разрешения запрещено.");
 });
 
+setupHardModeModal();
 buildGrid();
