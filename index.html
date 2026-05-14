@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Своя Игра: Белки и Аминокислоты | Химия 10 класс</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-overlay"></div>
+    <div class="game-container">
+        <div class="score-board">
+            <div class="team-score"><span>СЧЁТ</span> <span class="score-value" id="scoreDisplay">0</span></div>
+            <div class="team-score"><span>БЕЛКИ & АМИНОКИСЛОТЫ</span></div>
+        </div>
+
+        <div class="questions-grid" id="questionsGrid"></div>
+        
+        <footer class="game-footer">
+            <div class="footer-content">
+                <div class="developers">
+                    <span>Разработчики:</span>
+                    <span>SiveIX</span> · <span>Aфонин Аким</span> · <span>Горбунов Владислав</span> · <span>Кудряшов Егор</span>
+                </div>
+                <div class="footer-links">
+                    <a href="https://ganeevamirhosting-dev.github.io/Aminacid-VAL" class="project-link" target="_blank">VAL</a>
+                    <a href="https://ganeevamirhosting-dev.github.io/chemical-atom-project" class="project-link" target="_blank">3D Mol Viewer</a>
+                    <a href="https://ganeevamirhosting-dev.github.io/chemistry-oil" class="project-link" target="_blank">OIL Chem</a>
+                </div>
+                <div class="copyright">
+                    © 2026 Все права защищены. 
+                    <a href="#" id="eulaLink">Пользовательское соглашение (EULA)</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <button class="reset-btn" id="resetGameBtn">Новая игра</button>
+
+    <div id="questionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-question-text" id="modalQuestionText">Загрузка...</div>
+            <div class="modal-answer-area">
+                <input type="text" id="answerInput" placeholder="Введите ответ..." autocomplete="off">
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn check" id="checkAnswerBtn">Ответить</button>
+                <button class="modal-btn close" id="closeModalBtn">Закрыть</button>
+            </div>
+            <div id="modalFeedback" class="result-feedback"></div>
+        </div>
+    </div>
+
+    <div id="hardModeModal" class="modal">
+        <div class="modal-content hard-mode-content">
+            <div class="modal-question-text">Дополнительный вызов!</div>
+            <div class="modal-answer-area">
+                <p style="margin-bottom: 20px;">Вы готовы к супер-вопросам по 1000 очков?</p>
+                <div class="hard-questions-container" id="hardQuestionsContainer"></div>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn close" id="closeHardModalBtn">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
